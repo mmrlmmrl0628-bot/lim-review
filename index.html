@@ -48,8 +48,8 @@
 
   <div class="step">
     <h2>Step 3: エリア</h2>
-    <p class="sub">お住まい・物件のある地域（複数OK・任意）</p>
-    <div class="tags" id="gArea"></div>
+    <p class="sub">お住まい・物件のある地域をご記入ください（任意）</p>
+    <input id="area" type="text" placeholder="例：名古屋市昭和区">
   </div>
 
   <div class="step">
@@ -89,7 +89,6 @@
     "資金計画・住宅ローン":["資金計画やローンの不安を、丁寧な説明で解消していただけました。","無理のない資金計画を一緒に考えていただけました。","住宅ローンのことも分かりやすく教えていただけました。"],
     "リフォーム・外構の相談":["リフォームや外構の相談にも親身に乗っていただけました。","リフォームの内容や費用感まで分かりやすく相談できました。","外構まで含めて、トータルで相談できて助かりました。"]
   };
-  const AREA = ["名古屋市","昭和区","瑞穂区","天白区","桜山","御器所","八事","川名・いりなか"];
   // ===== 印象：各3パターン =====
   const IMPRESSION = {
     "相談しやすい":["気軽に相談しやすい雰囲気でした。","些細なことでも気軽に相談できました。","初めてでも相談しやすいお店でした。"],
@@ -110,7 +109,7 @@
   const $ = id => document.getElementById(id);
 
   let star = 0;
-  const sel = { service:new Set(), area:new Set(), impression:new Set() };
+  const sel = { service:new Set(), impression:new Set() };
   $("go").href = GOOGLE_URL;
 
   const starBox = $("stars");
@@ -131,7 +130,6 @@
     });
   }
   mount("gService", Object.keys(SERVICE), sel.service);
-  mount("gArea", AREA, sel.area);
   mount("gImpression", Object.keys(IMPRESSION), sel.impression);
 
   function opener(areas, services){
@@ -143,7 +141,7 @@
 
   function generate(){
     const services = shuffle([...sel.service]);
-    const areas = shuffle([...sel.area]);
+    const areas = $("area").value.trim() ? [$("area").value.trim()] : [];
     const imps = shuffle([...sel.impression]);
     const staff = $("staff").value.trim().replace(/(さん|様)$/, "");
     const out = [];
